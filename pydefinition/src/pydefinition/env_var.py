@@ -1,9 +1,7 @@
-from __future__ import annotations
-
 import os
 import json
 from pathlib import Path
-from typing import Any, Callable, Optional, TypeVar, Generic
+from typing import Any, Callable, Optional, TypeVar, Generic, List
 
 from .name_utilities import dotted_to_env
 
@@ -18,7 +16,7 @@ Required = _RequiredType()
 def _parse_bool(value: str) -> bool:
     return value.strip().lower() in {"1", "true", "yes", "on"}
 
-def _parse_list(value: str, sep: str = ",") -> list[str]:
+def _parse_list(value: str, sep: str = ",") -> List[str]:
     return [item.strip() for item in value.split(sep) if item.strip()]
 
 
