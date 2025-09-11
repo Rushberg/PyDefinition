@@ -36,7 +36,7 @@ class EnvVar(Generic[T]):
         default: Any = Required,
         *,
         name: Optional[str] = None,
-        nest: int = 2,
+        nest: int = 1,
         cast: Optional[Callable[[str], T]] = None,
         cache: bool = True,
     ) -> None:

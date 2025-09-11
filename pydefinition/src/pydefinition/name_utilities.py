@@ -7,7 +7,7 @@ def camel_to_snake(name: str) -> str:
     """Convert CamelCase or mixedCase to SNAKE_CASE (upper)."""
     return _CAMEL_RE.sub(r"\1_\2", name).upper()
 
-def dotted_to_env(dotted_class_path: str, var_name: str, nest: int = 2) -> str:
+def dotted_to_env(dotted_class_path: str, var_name: str, nest: int = 1) -> str:
     """
     Turn something like 'Config.General' + 'LOGS_DIR'
     into an ENV key like 'GENERAL_LOGS_DIR' (nest=2).
@@ -16,7 +16,7 @@ def dotted_to_env(dotted_class_path: str, var_name: str, nest: int = 2) -> str:
     parts = [camel_to_snake(p) for p in dotted_class_path.split(".")]
     var = camel_to_snake(var_name)
     if len(parts) > nest:
-        scope = parts[-nest:]
+        scope = parts[-nest:] if nest > 0 else []
     else:
         # Drop the first top-level (mirrors your logic)
         scope = parts[1:]
