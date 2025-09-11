@@ -68,10 +68,7 @@ class EnvVar(Generic[T]):
         if owner is None:
             owner = type(instance)
 
-        attr_name = self._attr_name or "<unnamed>"
-        var_name = self._explicit_name or attr_name
-        dotted = getattr(owner, "__qualname__", owner.__name__)
-        env_key = dotted_to_env(dotted, var_name, self.nest)
+        env_key = self.get_env_key(owner)
 
         if env_key in os.environ:
             raw = os.environ[env_key]
@@ -81,8 +78,15 @@ class EnvVar(Generic[T]):
 
         if self.cache:
             # cache by replacing the descriptor on the class with concrete value
-            setattr(owner, attr_name, value)
+            setattr(owner, self._attr_name, value)
         return value
+
+    def get_env_key(self, owner):
+        attr_name = self._attr_name or "<unnamed>"
+        var_name = self._explicit_name or attr_name
+        dotted = getattr(owner, "__qualname__", owner.__name__)
+        env_key = dotted_to_env(dotted, var_name, self.nest)
+        return env_key
 
     def __set__(self, instance, value) -> None:
         # Allow manual overrides on instances
